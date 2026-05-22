@@ -1,174 +1,109 @@
-# React + TypeScript + Vite
 <div align="center">
+  <img src="public/favicon.svg" alt="Phiscope Logo" width="120" />
   <h1>🛡️ Phiscope Forensic</h1>
-  <p><strong>Professional Web-based Cyber Analytics & Digital Forensics Platform</strong></p>
+  <p><strong>Platform Analitik Keamanan Siber & Digital Forensik Multi-Layer Berbasis Web</strong></p>
   
   [![React](https://img.shields.io/badge/React-19.2-blue.svg?style=for-the-badge&logo=react)](https://reactjs.org/)
   [![Vite](https://img.shields.io/badge/Vite-7.3-purple.svg?style=for-the-badge&logo=vite)](https://vitejs.dev/)
   [![Python](https://img.shields.io/badge/Python-3.11+-yellow.svg?style=for-the-badge&logo=python)](https://www.python.org/)
   [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2-38B2AC.svg?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 </div>
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
 ---
-Currently, two official plugins are available:
+
+<br>
+
 ## 🚀 Tentang Proyek Ini
-**Phiscope Forensic** adalah dasbor analitik keamanan siber canggih yang dirancang untuk mendeteksi ancaman digital, mengidentifikasi percobaan penipuan (scam), serta membedah media manipulatif (AI-generated) melalui antarmuka web yang responsif dan interaktif.
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-Proyek ini menggabungkan keunggulan Frontend modern (React + Vite) dengan keandalan Backend analisis (Python) untuk memberikan pengalaman intelijen ancaman yang *real-time*.
-## React Compiler
+
+**Phiscope Forensic** bukan sekadar pendeteksi ancaman biasa. Ini adalah sebuah platform dasbor analitik keamanan siber canggih yang dirancang secara khusus untuk membedah, menganalisis, dan mengungkap rekayasa sosial (social engineering), penipuan digital (scam), hingga manipulasi media mutakhir (GenAI/Deepfake).
+
+Di era di mana serangan siber menjadi semakin tak kasat mata, Phiscope Forensic hadir untuk menjembatani kesenjangan antara pengguna awam dan intelijen ancaman tingkat lanjut. Sistem ini tidak hanya memberi tahu Anda bahwa sesuatu itu "Berbahaya", tetapi juga **menjelaskan secara transparan mengapa** hal tersebut berbahaya (melalui *Explainability UI*).
+
+Platform ini beroperasi dengan memadukan keunggulan **Frontend modern yang super cepat (React + Vite)** dan **Backend Python yang andal** untuk mengeksekusi model *Machine Learning* dan berinteraksi dengan API intelijen global secara *real-time*.
+
+<br>
+
 ---
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-## ✨ Fitur Utama
-## Expanding the ESLint configuration
-- 🔍 **AI Image & Media Detection**: Mendeteksi gambar hasil manipulasi kecerdasan buatan (Deepfake / GenAI) menggunakan integrasi Sightengine.
-- 💬 **SMS & Text Spam Analyzer**: Menganalisis teks pesan untuk mengklasifikasikan spam, penipuan, atau *phishing* berdasarkan dataset lokal dan logika *Machine Learning*.
-- 🎙️ **Audio Scam Detection**: Memeriksa gelombang audio dan menganalisis polanya untuk mendeteksi percobaan penipuan berbasis suara (*vishing*).
-- 🌐 **Threat Intelligence Hub**: Terintegrasi langsung dengan sumber keamanan global seperti VirusTotal untuk memeriksa tautan (URL) berbahaya secara mendalam.
-- 🗺️ **Interactive Cyber Map**: Visualisasi pemetaan ancaman siber dan aktivitas mencurigakan dalam bentuk peta interaktif menggunakan Leaflet.js.
-- 📊 **Explainability UI**: Antarmuka transparan yang menjelaskan *mengapa* sistem mengategorikan sesuatu sebagai ancaman, memberikan metrik, dan skor kepercayaan (confidence score) yang detail.
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+## ⚙️ Bagaimana Phiscope Bekerja? (Arsitektur & Logika)
+
+Phiscope Forensic menggunakan arsitektur **Multi-Layer Analysis** untuk memastikan akurasi tinggi dan meminimalisir *false positives* (peringatan palsu). Berikut adalah pembedahan mendalam dari setiap modul utamanya:
+
+### 1. 🔗 Pendeteksi Tautan Phishing (Phishing URL Engine)
+Sistem pendeteksi URL kami tidak hanya mengandalkan *blacklist*, melainkan menggunakan 3 lapisan (layer) perlindungan:
+*   **Layer 1: Heuristik Lokal (Instant & Offline)**
+    Sistem akan membedah struktur URL menggunakan puluhan metrik matematis, seperti: 
+    *   *Typosquatting* (Algoritma Levenshtein Distance untuk mendeteksi domain tiruan seperti `klikbca` vs `kl1kbca`).
+    *   *Homoglyph Attack* (Pendeteksian karakter non-latin yang menyerupai huruf alfabet).
+    *   *Entropy Calculation* (Menghitung tingkat keacakan string untuk mendeteksi *Domain Generation Algorithms/DGA*).
+    *   *Brand Impersonation* & *Fake Service Keywords* (Mendeteksi gabungan nama brand dan kata "support/update/login").
+*   **Layer 2: Threat Intelligence (VirusTotal API)**
+    Jika URL lolos dari heuristik lokal, sistem akan mencocokkannya dengan database keamanan global yang diisi oleh lebih dari 70 vendor antivirus ternama (Kaspersky, BitDefender, Fortinet, dll).
+*   **Layer 3: AI Cognitive Analysis (Groq / Claude)**
+    Sebagai pertahanan terakhir, *Large Language Model (LLM)* akan memeriksa konteks URL dan target entitas untuk menyimpulkan niat dari pembuat URL tersebut.
+
+### 2. 📸 Deteksi Media Manipulatif (AI Image Detection)
+Untuk melawan misinformasi dan *Deepfake*:
+*   Pengguna mengunggah gambar yang dicurigai.
+*   *Frontend* mengirim gambar secara aman ke *Backend (Flask/Python)*.
+*   *Backend* meneruskan payload ini ke model Visi Komputer khusus (diintegrasikan melalui **Sightengine API**).
+*   Sistem memetakan pola piksel, pencahayaan yang tidak konsisten, dan tekstur sintetis. Jika skor *AI-generated* melebihi 0.70 (70%), gambar akan ditandai sebagai hasil manipulasi AI dengan rincian anomali yang ditemukan.
+
+### 3. 💬 Analisis Teks Spam & Penipuan (Text NLP)
+Sistem perlindungan kotak masuk (inbox):
+*   Sistem memproses teks SMS atau pesan WhatsApp.
+*   Melakukan prapemrosesan teks (menghapus tanda baca, *stemming*, *tokenizing*).
+*   Mencocokkan teks dengan *dataset* spam lokal (`sms_spam_indo.csv`) dan melakukan klasifikasi niat (intent classification).
+*   Algoritma secara khusus mencari taktik urgensi (misal: "Akun Anda diblokir", "Segera klik link"), penawaran tidak masuk akal (hadiah ratusan juta), dan pencurian data pribadi.
+
+### 4. 🎙️ Vishing & Audio Scam Analyzer
+Inovasi deteksi penipuan suara (*Voice Phishing*):
+*   Audio yang diunggah akan ditranskrip menjadi teks (*Speech-to-Text*) secara asinkron (mendukung *faster-whisper* di Backend).
+*   Teks hasil transkripsi kemudian dibedah secara semantik untuk mencari pola manipulasi psikologis (contoh: seseorang yang mengaku dari bank dan meminta nomor OTP secara memaksa).
+*   Menghasilkan skor risiko penipuan (Scam Score) beserta *red flags* yang terdeteksi dari percakapan.
+
+### 5. 🗺️ Peta Ancaman Siber Interaktif (Interactive Cyber Map)
+*   Memanfaatkan **Leaflet.js** untuk merender peta dunia yang interaktif dan ringan.
+*   Memetakan metrik serangan siber, asal IP *phishing*, atau kerentanan regional secara visual untuk memudahkan analisis intelijen ancaman geografis (*Geo-Threat Intel*).
+
+<br>
+
 ---
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+
 ## 🛠️ Teknologi yang Digunakan
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-### Frontend
-- **Framework**: React 19 + TypeScript + Vite
-- **Styling**: Tailwind CSS v4 + Framer Motion (Animasi UI)
-- **Maps & Charts**: React-Leaflet, Recharts
-- **Icons**: Lucide React
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-### Backend & Integrasi API
-- **Server**: Python (Flask / Uvicorn FastAPI)
-- **AI Integrations**: Sightengine (Image Detect), Groq API (LLM/Inference)
-- **Security Check**: VirusTotal API
+
+| Kategori | Teknologi Utama | Deskripsi Logika |
+| :--- | :--- | :--- |
+| **Frontend Core** | React 19, TypeScript, Vite | Membangun UI berbasis komponen yang interaktif, kuat secara *type-safety*, dan memiliki waktu *compile* instan berkat Vite. |
+| **Styling & UI** | Tailwind CSS v4, Framer Motion | Desain antarmuka utilitas yang responsif sepenuhnya dengan transisi animasi 60fps untuk pengalaman profesional. |
+| **Backend Core** | Python (Flask / FastAPI) | Menangani unggahan file (I/O), logika *Machine Learning*, dan bertindak sebagai *proxy* aman untuk menutupi kunci rahasia dari pihak Frontend. |
+| **Data Viz** | Recharts, React-Leaflet | Mengubah data mentah hasil *scanning* menjadi grafik statistik (pie/bar) dan peta geografis yang mudah dibaca. |
+| **AI & Intel** | VirusTotal, Groq, Sightengine | Jantung analitik; memberikan kecerdasan kontekstual, pemindaian *malware/phishing* industri, dan visi komputer (Computer Vision). |
+
+<br>
+
 ---
-## ⚙️ Panduan Instalasi & Menjalankan Lokal
-Pastikan Anda sudah menginstal **Node.js** dan **Python** di sistem Anda sebelum memulai.
-### 1. Kloning Repositori
-```bash
-git clone https://github.com/username-anda/phiscope-forensic.git
-cd phiscope-forensic
-```
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-### 2. Konfigurasi Environment Variables
-Salin file template `.env` untuk mengatur kunci API:
-```bash
-cp .env.example .env.local
-```
-*(Buka `.env.local` menggunakan text editor dan isi dengan API Key Anda sendiri)*
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-### 3. Instalasi Frontend & Backend
-Proyek ini menggunakan `concurrently` untuk mempermudah eksekusi Frontend dan Backend secara bersamaan.
-```bash
-# Instalasi dependensi modul Frontend
-npm install
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-# Instal dependensi Backend Python
-cd backend
-pip install -r requirements.txt
-cd ..
-```
-## 🚀 Deployment Guide (Netlify)
-### 4. Menjalankan Server Development
-Jalankan perintah ini di dalam folder utama (*root*) proyek:
-```bash
-npm run dev
-```
-Perintah ini akan secara otomatis:
-- Menjalankan **Vite Frontend** (biasanya di `http://localhost:5173`)
-- Menjalankan **Python Backend**
-This project is optimized for deployment on **Netlify**.
----
-### 1. Environment Variables
-Before deploying, make sure to set the following environment variables in the Netlify Dashboard (**Site settings > Build & deploy > Environment variables**):
-## ☁️ Deployment (Netlify & Lainnya)
-|
- Key 
-|
- Example Value 
-|
- Description 
-|
-|
------
-|
----------------
-|
--------------
-|
-|
-`VITE_TRANSCRIBE_BACKEND`
-|
-`https://your-python-backend.com`
-|
- URL of the Faster-Whisper server 
-|
-|
-`VITE_SUPABASE_STORAGE_URL`
-|
-`https://xyz.supabase.co/...`
-|
- Base URL for assets storage 
-|
-Proyek ini telah dikonfigurasi dan dioptimalkan untuk diunggah ke layanan hosting modern seperti **Netlify**. Konfigurasi lengkap tersedia di dalam file `netlify.toml` yang mencakup:
-- Aturan *Routing* SPA (*Single Page Application*).
-- Keamanan HTTP Headers (CSP, X-Frame-Options, dll).
-### 2. Build Configuration
-The `netlify.toml` file handles:
-- **SPA Routing**: Rewrites all paths to `index.html` to prevent 404 errors on refresh.
-- **Security Headers**: Includes `X-Frame-Options`, `CSP`, and `X-Content-Type-Options` for production hardening.
-**Peringatan Deployment:** 
-Sistem membaca API dari *Environment Variables*. Jangan unggah file `.env` ke GitHub. Pastikan Anda mengatur rahasia kunci API (VirusTotal, Groq, dll) secara manual di dashboard pengaturan *hosting* Anda.
-### 3. Local Development
-1. Rename `.env.example` to `.env.local`.
-2. Fill in your local values.
-3. Run `npm run dev`.
----
-*Phiscope Forensic — Professional AI Security Dashboard*
-<div align="center">
-  <i>Dikembangkan dengan ❤️ untuk Keamanan Digital yang Lebih Baik</i>
-</div>
+
+## 📂 Struktur Direktori (*Codebase Map*)
+
+```text
+phiscope-forensic/
+├── backend/                      # Logika Server Python
+│   ├── dataset/                  # Dataset Machine Learning (contoh: spam CSV)
+│   ├── app.py / main.py          # Entry point server (Flask / Uvicorn)
+│   └── requirements.txt          # Dependensi Python
+├── public/                       # Aset statis (Favicon, Logo, PWA manifest)
+├── src/                          # Jantung Frontend React
+│   ├── assets/                   # Gambar, ikon, font
+│   ├── components/               # Komponen UI Reusable (Layout, Navigation, ExplainabilityUI)
+│   ├── pages/                    # Halaman Utama (Home, Detect, Map, Edu, Login)
+│   ├── utils/                    # Logika Bisnis & Algoritma (PhishingDetector, AudioAnalyzer, dll)
+│   ├── App.tsx                   # Konfigurasi Routing (React Router)
+│   └── main.tsx                  # React DOM Renderer
+├── .env.example                  # Template kunci rahasia
+├── netlify.toml                  # Konfigurasi deployment server production
+├── package.json                  # Konfigurasi Node.js & Scripts
+└── vite.config.ts                # Konfigurasi build Vite
+
+
